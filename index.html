@@ -1,13 +1,27 @@
-<script>
 function createPopup() {
-    let div = document.createElement("div");
-    div.className = "popup";
-    div.style.top = Math.random() * (window.innerHeight - 150) + "px";
-    div.style.left = Math.random() * (window.innerWidth - 300) + "px";
-    div.innerHTML = "🚨 SYSTEM BREACH DETECTED 🚨";
-    document.body.appendChild(div);
-}
+let div = document.createElement("div");
+div.className = "popup";
 
-// faster but still safe
-setInterval(createPopup, 1);
-</script>
+div.style.top = Math.random() * window.innerHeight + "px";
+div.style.left = Math.random() * window.innerWidth + "px";
+
+div.innerHTML = "⚠ SYSTEM ERROR ⚠";
+document.body.appendChild(div);
+
+// حركة عشوائية (يمين/يسار/فوق/تحت)
+let x = Math.random() * 10 - 5;
+let y = Math.random() * 10 - 5;
+
+let posX = parseFloat(div.style.left);
+let posY = parseFloat(div.style.top);
+
+setInterval(() => {
+posX += x;
+posY += y;
+
+div.style.left = posX + "px";    
+div.style.top = posY + "px";
+
+}, 1);
+
+}
