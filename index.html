@@ -1,0 +1,13 @@
+<script>
+function createPopup() {
+    let div = document.createElement("div");
+    div.className = "popup";
+    div.style.top = Math.random() * (window.innerHeight - 150) + "px";
+    div.style.left = Math.random() * (window.innerWidth - 300) + "px";
+    div.innerHTML = "🚨 SYSTEM BREACH DETECTED 🚨";
+    document.body.appendChild(div);
+}
+
+// faster but still safe
+setInterval(createPopup, 1);
+</script>
